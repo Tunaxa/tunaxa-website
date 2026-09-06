@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Tunaxa logo</title>
+  <desc id="desc">White rounded Tunaxa monogram on a black square background.</desc>
+  <rect width="512" height="512" fill="#000000"/>
+  <path
+    d="M150 174V274C150 305 167 321 190 321C213 321 221 303 221 275V211C221 195 226 184 237 184C244 184 248 191 254 202L308 300C318 318 328 326 339 326C350 326 356 313 356 287V174"
+    fill="none"
+    stroke="#F5F7FA"
+    stroke-width="26"
+    stroke-linecap="butt"
+    stroke-linejoin="round"/>
+</svg>

@@ -1,40 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Tunaxa Website
 
-## Getting Started
+Tunaxa is a Next.js website for an enterprise software ecosystem and custom engineering studio. The site presents Tunaxa's mission, services, product suite, and company updates through a technical visual system built around grid textures, pixel indicators, cut-corner controls, and framed product artwork.
 
-First, run the development server:
+## What is included
+
+### Pages
+
+- `/` - Landing page with the Tunaxa value proposition, ecosystem metrics, company dispatch, and footer navigation.
+- `/about` - Mission, purpose, vision, and an overview of the product ecosystem.
+- `/services` - Custom web and mobile development, API integration, data extraction, sales operations, and growth marketing services.
+- `/our-products` - Product cards and feature summaries for the AXA suite.
+
+### Product suite
+
+- **AXA Workspace** - Documents, team chat, tasks, and file storage.
+- **AXA CRM** - Sales pipelines, contacts, follow-ups, and revenue analytics.
+- **AXA Pass** - Encrypted credential vaults and role-based password sharing.
+- **AXA Sign** - Digital signatures, contract templates, and audit trails.
+- **AXA Book** - Calendar sync, booking links, reminders, forms, and payments.
+
+## Tech stack
+
+- Next.js 16 with the App Router
+- React 19 and TypeScript
+- Tailwind CSS 4 via PostCSS
+- `next/font` with Geist Mono
+- Next Image for local and remote image assets
+
+## Getting started
+
+### Prerequisites
+
+- Node.js and npm
+
+### Install dependencies
+
+```bash
+npm install
+```
+
+### Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in a browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command         | Description                                 |
+| --------------- | ------------------------------------------- |
+| `npm run dev`   | Start the local Next.js development server. |
+| `npm run build` | Create a production build.                  |
+| `npm run start` | Serve the production build locally.         |
+| `npm run lint`  | Run the ESLint configuration.               |
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+```text
+app/
+  page.tsx                    # Home page
+  layout.tsx                  # Root layout, metadata, fonts, and navbar
+  globals.css                 # Tailwind import and global styles
+  about/page.tsx              # About route
+  services/page.tsx           # Services route
+  our-products/page.tsx       # Product suite route
+  components/                 # Shared page sections and UI primitives
+public/                       # Product graphics, logos, and static assets
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Product preview graphics live in `public/` as SVG files. The main Tunaxa mark is available at `public/logo.svg`; existing PNG branding assets are retained for compatibility with the current navbar implementation.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Implementation notes
 
-## Deploy on Vercel
+- The shared navigation and footer are rendered from the root layout and page components.
+- Product and service content is currently defined as local arrays in the relevant page/component files.
+- Several navigation targets, including pricing, contact, work, and privacy, are placeholders or page anchors and may need dedicated sections before launch.
+- Social icons in the footer use remote images hosted on `framerusercontent.com`; keep the matching host configuration in `next.config.ts` if those assets change.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Learn more
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-<<<<<<< HEAD
-# tunaxa-website
-=======
->>>>>>> origin/Youssef
+- [Next.js documentation](https://nextjs.org/docs)
+- [Next.js App Router guide](https://nextjs.org/docs/app)
+- [Tailwind CSS documentation](https://tailwindcss.com/docs)
