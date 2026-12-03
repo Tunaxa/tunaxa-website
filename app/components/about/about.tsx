@@ -1,195 +1,168 @@
-import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { CornerBrackets } from "../ui/card";
-import PixelIndicator from "../ui/PixelIndicator";
 
-const products = [
+const values = [
   {
-    id: "axa-workspace",
-    name: "AXA WORKSPACE",
-    tag: "/ COMMAND CENTER",
-    desc: "Real-time documents, team chat, task boards, and file storage in one unified interface.",
-    image: "/axaworkspace.svg",
+    title: "One Connected Ecosystem",
+    description:
+      "Keep customer relationships, documents and team workflows connected as your business grows.",
+    image: "connected-onboarding",
+    href: "/our-products",
+    label: "Explore our products",
+    icon: "M9 7H7a5 5 0 0 0 0 10h2m6-10h2a5 5 0 0 1 0 10h-2m-7-5h8",
   },
   {
-    id: "axa-crm",
-    name: "AXA CRM",
-    tag: "/ REVENUE ENGINE",
-    desc: "End-to-end sales pipelines, automated follow-ups, and custom conversion analytics.",
-    image: "/axacrm.svg",
+    title: "Focus on What Matters",
+    description:
+      "Reduce repetitive work by connecting the tools your team uses and giving routine processes a clear path.",
+    image: "document-automation",
+    href: "/services",
+    label: "Explore our services",
+    icon: "M12 3v4m0 10v4M3 12h4m10 0h4m-9-5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z",
   },
   {
-    id: "axa-pass",
-    name: "AXA PASS",
-    tag: "/ ZERO-KNOWLEDGE",
-    desc: "Enterprise credential vaults, role-based sharing, and automated credential rotation.",
-    image: "/axapass.svg",
-  },
-  {
-    id: "axa-sign",
-    name: "AXA SIGN",
-    tag: "/ LEGAL COMPLIANCE",
-    desc: "Audit-trailed digital signatures, custom contract templates, and document lifecycle tracking.",
-    image: "/axasign.svg",
-  },
-  {
-    id: "axa-book",
-    name: "AXA BOOK",
-    tag: "/ SCHEDULING",
-    desc: "Intelligent calendar sync, dynamic booking links, automated reminders, and payments.",
-    image: "/axabook.svg",
+    title: "Simplify Everyday Work",
+    description:
+      "Make it easier to find information, hand work over and see what needs attention.",
+    image: "saas-analytics-workflow",
+    href: "/contact",
+    label: "Talk to Tunaxa",
+    icon: "M5 4h14v16H5zm3 5 2 2 4-4m-6 8h8",
   },
 ];
 
+const primaryLink =
+  "inline-flex min-h-11 items-center justify-center rounded-md bg-[#1d4d8e] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#173a65] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1d4d8e]";
+const sectionHeading = "text-3xl font-bold tracking-tight text-[#183b66] sm:text-4xl";
+const bodyCopy = "text-base leading-relaxed text-[#2d2f4b] sm:text-lg";
+
 export default function AboutSection() {
   return (
-    <section id="about" className="w-full space-y-12 text-black scroll-mt-28">
-      {/* Purpose & Vision Header */}
-      <div className="border-b border-[#d1d1d1] pb-6">
-        <div className="flex items-center gap-2.5 mb-2">
-          <PixelIndicator />
-          <span className="font-mono text-xs md:text-sm font-semibold tracking-wider text-[#3b82f6] uppercase">
-            / ABOUT TUNAXA
-          </span>
+    <div className="space-y-16 sm:space-y-24">
+      <section id="about" aria-labelledby="about-heading" className="scroll-mt-28 text-center">
+        <h1
+          id="about-heading"
+          className="mx-auto max-w-3xl text-4xl font-bold tracking-tight text-[#183b66] sm:text-5xl"
+        >
+          We don’t add complexity. We make business work better.
+        </h1>
+        <p className={`mx-auto mt-5 max-w-2xl ${bodyCopy}`}>
+          Tunaxa builds connected software and custom solutions that make business
+          technology simpler, smarter and more accessible.
+        </p>
+        <div className="mt-7 flex flex-wrap justify-center gap-3">
+          <Link href="/our-products" className={primaryLink}>
+            Explore our products
+          </Link>
+          <Link
+            href="#vision"
+            className="inline-flex min-h-11 items-center rounded-md border border-[#1d4d8e] bg-white px-5 py-2.5 text-sm font-semibold text-[#183b66] hover:bg-[#e8f2fa] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1d4d8e]"
+          >
+            Our vision
+          </Link>
         </div>
-        <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold tracking-tight uppercase text-black font-sans">
-          MISSION, PURPOSE & VISION
+        <Image
+          src="/assets/illustrations/mobile-settings.webp"
+          width={512}
+          height={513}
+          sizes="(max-width: 640px) 256px, 384px"
+          alt=""
+          preload
+          className="mx-auto mt-8 h-auto w-64 max-w-full sm:w-96"
+        />
+      </section>
+
+      <section
+        aria-labelledby="story-heading"
+        className="grid items-center gap-7 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:gap-10"
+      >
+        <Image
+          src="/assets/images/tunaxa-logotype-blue.svg"
+          width={301}
+          height={207}
+          alt="Tunaxa"
+          className="mx-auto h-auto w-36 max-w-full sm:w-52"
+        />
+        <div>
+          <h2 id="story-heading" className={sectionHeading}>
+            Why we built Tunaxa
+          </h2>
+          <p className={`mt-4 ${bodyCopy}`}>
+            We started with a practical problem: growing teams often rely on
+            separate tools to get a single job done. We built Tunaxa to bring
+            that work together and make business software easier to adopt and use.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="ecosystem-heading" className="grid items-center gap-7 sm:grid-cols-2 sm:gap-10">
+        <div>
+          <h2 id="ecosystem-heading" className={sectionHeading}>
+            One Ecosystem. Five Solutions.
+          </h2>
+          <p className={`mb-6 mt-4 ${bodyCopy}`}>
+            Tunaxa brings together CRM for sales, Workspace for collaboration,
+            Sign for digital signatures, Book for scheduling, and Pass for
+            credential management.
+          </p>
+          <Link href="/our-products" className={primaryLink}>
+            Explore the ecosystem
+          </Link>
+        </div>
+        <Image
+          src="/assets/illustrations/global-collaboration.webp"
+          width={547}
+          height={542}
+          sizes="(max-width: 640px) 288px, 384px"
+          alt=""
+          className="mx-auto h-auto w-72 max-w-full sm:w-96"
+        />
+      </section>
+
+      <section id="vision" aria-labelledby="vision-heading" className="scroll-mt-28">
+        <h2 id="vision-heading" className={`mb-8 text-center ${sectionHeading}`}>
+          A Vision for Smarter Business
         </h2>
-      </div>
-
-      {/* Purpose & Vision Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-        {/* Purpose */}
-        <div className="relative border border-[#d1d1d1] bg-[#f7f7f7] p-6 md:p-8 flex flex-col justify-between hover:shadow-lg transition-all duration-300">
-          <CornerBrackets />
-          <div>
-            <div className="flex items-center gap-2 mb-3">
-              <PixelIndicator />
-              <span className="font-mono text-xs font-semibold tracking-wider text-[#3b82f6] uppercase">
-                / WHY WE EXIST
-              </span>
-            </div>
-            <h3 className="text-xl md:text-2xl font-extrabold tracking-tight uppercase text-black mt-2 mb-4 font-sans">
-              Democratizing World-Class Software
-            </h3>
-            <p className="text-sm md:text-base text-neutral-600 font-light leading-relaxed">
-              We eliminate predatory, inflated enterprise pricing. Tunaxa builds unified, high-performance tools and custom software solutions that give growing businesses global-grade capabilities at fair, real-world rates.
-            </p>
-          </div>
-
-          <div className="relative border border-[#d1d1d1] bg-white p-4 mt-6 shadow-xs">
-            <CornerBrackets className="text-black" />
-            <div className="flex items-start gap-3">
-              <div className="w-5 h-5 shrink-0 rounded-sm bg-[#eff6ff] border border-[#bfdbfe] flex items-center justify-center text-[#2563eb] mt-0.5">
-                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-              </div>
-              <p className="text-xs font-mono text-neutral-700 leading-relaxed">
-                <strong className="text-black font-semibold">Purpose:</strong> Leveling the technical playing field for businesses worldwide through affordable, uncompromised software.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Vision */}
-        <div className="relative border border-[#d1d1d1] bg-[#f7f7f7] p-6 md:p-8 flex flex-col justify-between hover:shadow-lg transition-all duration-300">
-          <CornerBrackets />
-          <div>
-            <div className="flex items-center gap-2 mb-3">
-              <PixelIndicator />
-              <span className="font-mono text-xs font-semibold tracking-wider text-[#3b82f6] uppercase">
-                / WHERE WE ARE GOING
-              </span>
-            </div>
-            <h3 className="text-xl md:text-2xl font-extrabold tracking-tight uppercase text-black mt-2 mb-4 font-sans">
-              The Single-Ecosystem Alternative
-            </h3>
-            <p className="text-sm md:text-base text-neutral-600 font-light leading-relaxed">
-              To become the world&apos;s leading, all-in-one software ecosystem and technical development power—proving that ambitious, world-class technology can be built from anywhere, for everyone.
-            </p>
-          </div>
-
-          <div className="relative border border-[#d1d1d1] bg-white p-4 mt-6 shadow-xs">
-            <CornerBrackets className="text-black" />
-            <div className="flex items-start gap-3">
-              <div className="w-5 h-5 shrink-0 rounded-sm bg-[#eff6ff] border border-[#bfdbfe] flex items-center justify-center text-[#2563eb] mt-0.5">
-                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-              </div>
-              <p className="text-xs font-mono text-neutral-700 leading-relaxed">
-                <strong className="text-black font-semibold">Vision:</strong> The ultimate single-ecosystem alternative to overpriced enterprise software.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Product Suite Overview */}
-      <div className="pt-6">
-        <div className="border-b border-[#d1d1d1] pb-6 mb-8">
-          <div className="flex items-center gap-2.5 mb-2">
-            <PixelIndicator />
-            <span className="font-mono text-xs md:text-sm font-semibold tracking-wider text-[#3b82f6] uppercase">
-              / THE ECOSYSTEM
-            </span>
-          </div>
-          <h3 className="text-2xl md:text-3xl font-extrabold tracking-tight uppercase text-black font-sans">
-            Built for Modern High-Growth Teams
-          </h3>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {products.map((prod) => (
-            <div
-              key={prod.name}
-              className="group relative border border-[#d1d1d1] bg-[#f7f7f7] p-6 md:p-8 flex flex-col justify-between hover:shadow-lg transition-all duration-300"
+        <ul className="space-y-5">
+          {values.map(({ title, description, image, label, href, icon }) => (
+            <li
+              key={title}
+              className="grid items-center gap-5 rounded-2xl border border-[#d6e4ef] bg-white p-4 sm:grid-cols-2 sm:gap-8 sm:p-6"
             >
-              <CornerBrackets />
               <div>
-                <div className="flex items-center gap-2 mb-4">
-                  <span className="font-mono text-[11px] md:text-xs font-semibold px-2.5 py-1 border border-[#bfdbfe] bg-[#eff6ff] text-[#2563eb] uppercase tracking-wider">
-                    {prod.tag}
-                  </span>
+                <div className="flex items-start gap-3 text-[#183b66]">
+                  <svg
+                    aria-hidden="true"
+                    className="mt-0.5 size-6 shrink-0"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d={icon} />
+                  </svg>
+                  <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">{title}</h3>
                 </div>
-
-                {/* Framed SVG Graphic */}
-                <div className="relative w-full aspect-2/1 border border-[#d1d1d1] bg-white overflow-hidden mb-5 flex items-center justify-center p-2.5 shadow-2xs">
-                  <CornerBrackets className="text-black" />
-                  <Image
-                    src={prod.image}
-                    alt={prod.name}
-                    width={640}
-                    height={320}
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-
-                <h4 className="text-lg md:text-xl font-extrabold uppercase text-black mb-2 font-sans tracking-tight">
-                  {prod.name}
-                </h4>
-                <p className="text-sm text-neutral-600 font-light leading-relaxed mb-6">
-                  {prod.desc}
-                </p>
-              </div>
-
-              <div className="pt-4 border-t border-[#d1d1d1]">
-                <Link
-                  href={`/our-products#${prod.id}`}
-                  className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-black group-hover:text-[#2563eb] transition-colors"
-                >
-                  <span>Explore module</span>
-                  <span className="text-sm font-mono text-[#3b82f6] transform group-hover:translate-x-1 transition-transform">
-                    →
-                  </span>
+                <p className={`mb-5 mt-3 ${bodyCopy}`}>{description}</p>
+                <Link href={href} className={primaryLink}>
+                  {label}
                 </Link>
               </div>
-            </div>
+              <div className="relative aspect-[3/2] overflow-hidden rounded-xl bg-[#e8f2fa]">
+                <Image
+                  src={`/assets/illustrations/${image}.webp`}
+                  fill
+                  sizes="(max-width: 639px) 90vw, (max-width: 1279px) 44vw, 512px"
+                  alt=""
+                  className="object-contain"
+                />
+              </div>
+            </li>
           ))}
-        </div>
-      </div>
-    </section>
+        </ul>
+      </section>
+    </div>
   );
 }
