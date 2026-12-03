@@ -3,6 +3,7 @@
 import React from "react";
 import HeroSection from "./components/HeroSection";
 import NewsSection from "./components/home-news/NewsSection";
+import HomeFaq from "./components/home-faq/HomeFaq";
 import PixelDivider from "./components/ui/PixelDivider";
 import Footer from "./components/Footer";
 
@@ -27,6 +28,8 @@ export default function Home() {
 
         {/* 2. NEWS / DISPATCH SECTION */}
         <NewsSection />
+
+        <HomeFaq />
 
         {/* FOOTER SECTION */}
         <Footer />
