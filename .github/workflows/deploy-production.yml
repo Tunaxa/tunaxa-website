@@ -30,8 +30,8 @@ jobs:
           context: .
           push: true
           tags: |
-            ghcr.io/Tunaxa/tunaxa-website:latest
-            ghcr.io/Tunaxa/tunaxa-website:${{ github.sha }}
+            ghcr.io/tunaxa/tunaxa-website:latest
+            ghcr.io/tunaxa/tunaxa-website:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
