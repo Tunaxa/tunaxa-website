@@ -50,7 +50,7 @@ jobs:
             set -e
             echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
             cd /opt/tunaxa-website/beta
-            export WEB_IMAGE=ghcr.io/Tunaxa/tunaxa-website:beta-${{ github.sha }}
+            export WEB_IMAGE=ghcr.io/tunaxa/tunaxa-website:beta-${{ github.sha }}
             docker compose pull web
             docker compose up -d --no-deps web
             docker image prune -f
