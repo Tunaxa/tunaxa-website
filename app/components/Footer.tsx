@@ -64,6 +64,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/team" className="hover:text-black hover:underline transition-colors">
+                  Team
+                </Link>
+              </li>
+              <li>
                 <Link href="/#work" className="hover:text-black hover:underline transition-colors">
                   Our work
                 </Link>
